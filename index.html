@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Puzzle Git e GitHub</title>
 
   <style>
+
     *{
       margin:0;
       padding:0;
@@ -22,14 +24,14 @@
 
     h1{
       text-align:center;
-      margin-bottom:10px;
       font-size:3rem;
+      margin-bottom:10px;
     }
 
-    .sub{
+    .subtitle{
       text-align:center;
-      margin-bottom:40px;
       color:#cbd5e1;
+      margin-bottom:40px;
     }
 
     .container{
@@ -42,45 +44,34 @@
 
     .card{
       background:#1e293b;
-      border-radius:20px;
       padding:25px;
+      border-radius:20px;
       box-shadow:0 0 20px rgba(0,0,0,.3);
     }
 
     h2{
-      margin-bottom:20px;
       color:#38bdf8;
-    }
-
-    .concept{
       margin-bottom:20px;
-      padding:15px;
-      background:#0f172a;
-      border-radius:12px;
-      border-left:5px solid #38bdf8;
-    }
-
-    .concept h3{
-      margin-bottom:10px;
     }
 
     .puzzle-area{
       display:flex;
       flex-direction:column;
       gap:15px;
+      margin-top:20px;
     }
 
     .dropzone{
-      min-height:70px;
+      min-height:80px;
       border:2px dashed #38bdf8;
       border-radius:12px;
-      padding:10px;
+      padding:15px;
+      background:#0f172a;
+      transition:.3s;
       display:flex;
       align-items:center;
       justify-content:center;
       text-align:center;
-      transition:.3s;
-      background:#0f172a;
     }
 
     .dropzone.hover{
@@ -109,125 +100,159 @@
     }
 
     .success{
+      display:none;
       margin-top:20px;
       padding:15px;
-      background:#22c55e;
-      color:white;
       border-radius:10px;
-      display:none;
+      background:#22c55e;
       text-align:center;
       font-weight:bold;
+    }
+
+    .code-card{
+      max-width:1200px;
+      margin:30px auto;
     }
 
     .code{
       background:black;
       color:#22c55e;
-      padding:15px;
-      border-radius:10px;
-      margin-top:10px;
+      padding:20px;
+      border-radius:12px;
+      margin-top:20px;
       overflow:auto;
+      line-height:1.8;
+    }
+
+    .concept-text{
+      font-size:.9rem;
+      color:#cbd5e1;
+      margin-top:10px;
     }
 
     @media(max-width:900px){
+
       .container{
         grid-template-columns:1fr;
       }
+
     }
+
   </style>
 </head>
 <body>
 
   <h1>🧩 Puzzle Git e GitHub</h1>
 
-  <p class="sub">
-    Organize os comandos corretamente e revise os conceitos básicos de Git e GitHub.
+  <p class="subtitle">
+    Aprenda Git e GitHub organizando comandos e conceitos.
   </p>
 
   <div class="container">
 
-    <!-- CONCEITOS -->
+    <!-- PUZZLE CONCEITOS -->
     <div class="card">
 
-      <h2>📚 Conceitos Básicos</h2>
+      <h2>🧠 Puzzle dos Conceitos</h2>
 
-      <div class="concept">
-        <h3>Git</h3>
-        <p>
+      <p>
+        Arraste o conceito correto para cada descrição.
+      </p>
+
+      <div class="puzzle-area">
+
+        <div class="dropzone concept-zone" data-correct="git">
           Sistema de versionamento utilizado para controlar alterações em projetos.
-        </p>
-      </div>
+        </div>
 
-      <div class="concept">
-        <h3>GitHub</h3>
-        <p>
+        <div class="dropzone concept-zone" data-correct="github">
           Plataforma online para armazenar e compartilhar repositórios Git.
-        </p>
-      </div>
+        </div>
 
-      <div class="concept">
-        <h3>Commit</h3>
-        <p>
+        <div class="dropzone concept-zone" data-correct="commit">
           Salvamento de uma versão do projeto.
-        </p>
-      </div>
+        </div>
 
-      <div class="concept">
-        <h3>Push</h3>
-        <p>
-          Envia as alterações locais para o GitHub.
-        </p>
-      </div>
+        <div class="dropzone concept-zone" data-correct="push">
+          Envia alterações locais para o GitHub.
+        </div>
 
-      <div class="concept">
-        <h3>Pull</h3>
-        <p>
+        <div class="dropzone concept-zone" data-correct="pull">
           Atualiza o projeto local com alterações do GitHub.
-        </p>
+        </div>
+
+        <div class="dropzone concept-zone" data-correct="clone">
+          Faz uma cópia de um repositório existente.
+        </div>
+
       </div>
 
-      <div class="concept">
-        <h3>Clone</h3>
-        <p>
-          Faz uma cópia de um repositório existente.
-        </p>
+      <div class="pieces">
+
+        <div class="piece concept-piece" draggable="true" data-value="git">
+          Git
+        </div>
+
+        <div class="piece concept-piece" draggable="true" data-value="github">
+          GitHub
+        </div>
+
+        <div class="piece concept-piece" draggable="true" data-value="commit">
+          Commit
+        </div>
+
+        <div class="piece concept-piece" draggable="true" data-value="push">
+          Push
+        </div>
+
+        <div class="piece concept-piece" draggable="true" data-value="pull">
+          Pull
+        </div>
+
+        <div class="piece concept-piece" draggable="true" data-value="clone">
+          Clone
+        </div>
+
+      </div>
+
+      <div class="success" id="conceptSuccess">
+        🎉 Você completou corretamente o puzzle dos conceitos!
       </div>
 
     </div>
 
-    <!-- PUZZLE -->
+    <!-- PUZZLE COMANDOS -->
     <div class="card">
 
-      <h2>🎮 Puzzle do Fluxo Git</h2>
+      <h2>🎮 Puzzle dos Comandos</h2>
 
       <p>
-        Arraste os comandos para a ordem correta do primeiro envio do projeto.
+        Organize os comandos na ordem correta para subir um projeto no GitHub.
       </p>
-
-      <br>
 
       <div class="puzzle-area">
 
-        <div class="dropzone" data-order="1">
+        <div class="dropzone command-zone" data-order="1">
           1° comando
         </div>
 
-        <div class="dropzone" data-order="2">
+        <div class="dropzone command-zone" data-order="2">
           2° comando
         </div>
 
-        <div class="dropzone" data-order="3">
+        <div class="dropzone command-zone" data-order="3">
           3° comando
         </div>
 
-        <div class="dropzone" data-order="4">
+        <div class="dropzone command-zone" data-order="4">
           4° comando
         </div>
 
-        <div class="dropzone" data-order="5">
+        <div class="dropzone command-zone" data-order="5">
           5° comando
         </div>
 
-        <div class="dropzone" data-order="6">
+        <div class="dropzone command-zone" data-order="6">
           6° comando
         </div>
 
@@ -235,65 +260,44 @@
 
       <div class="pieces">
 
-        <div class="piece" draggable="true" data-correct="1">
+        <div class="piece command-piece" draggable="true" data-value="1">
           git init
         </div>
 
-        <div class="piece" draggable="true" data-correct="2">
+        <div class="piece command-piece" draggable="true" data-value="2">
           git add .
         </div>
 
-        <div class="piece" draggable="true" data-correct="3">
+        <div class="piece command-piece" draggable="true" data-value="3">
           git commit -m "Primeiro commit"
         </div>
 
-        <div class="piece" draggable="true" data-correct="4">
+        <div class="piece command-piece" draggable="true" data-value="4">
           git branch -M main
         </div>
 
-        <div class="piece" draggable="true" data-correct="5">
+        <div class="piece command-piece" draggable="true" data-value="5">
           git remote add origin URL
         </div>
 
-        <div class="piece" draggable="true" data-correct="6">
+        <div class="piece command-piece" draggable="true" data-value="6">
           git push -u origin main
         </div>
 
       </div>
 
-      <div class="success" id="success">
-        ✅ Parabéns! Você montou corretamente o fluxo de envio para o GitHub.
+      <div class="success" id="commandSuccess">
+        🚀 Fluxo Git montado corretamente!
       </div>
 
     </div>
 
   </div>
 
-  <!-- FLUXO DIÁRIO -->
-  <div class="card" style="max-width:1200px; margin:30px auto;">
-
-    <h2>🔄 Fluxo Diário de Atualização</h2>
-
-    <p>
-      Depois que o projeto já está no GitHub, o fluxo normalmente será:
-    </p>
-
-    <div class="code">
-git status
-
-git add .
-
-git commit -m "Atualização do projeto"
-
-git push
-    </div>
-
-  </div>
-
   <!-- EXEMPLO COMPLETO -->
-  <div class="card" style="max-width:1200px; margin:30px auto;">
+  <div class="card code-card">
 
-    <h2>🚀 Exemplo Completo</h2>
+    <h2>📚 Exemplo Completo</h2>
 
     <div class="code">
 cd meu-projeto
@@ -313,29 +317,63 @@ git push -u origin main
 
   </div>
 
+  <!-- FLUXO DIÁRIO -->
+  <div class="card code-card">
+
+    <h2>🔄 Fluxo Diário de Atualização</h2>
+
+    <div class="code">
+git status
+
+git add .
+
+git commit -m "Atualização do projeto"
+
+git push
+    </div>
+
+  </div>
+
   <script>
 
-    const pieces = document.querySelectorAll('.piece');
-    const dropzones = document.querySelectorAll('.dropzone');
+    // =========================
+    // PUZZLE DOS CONCEITOS
+    // =========================
 
-    pieces.forEach(piece => {
+    const conceptPieces = document.querySelectorAll('.concept-piece');
+    const conceptZones = document.querySelectorAll('.concept-zone');
+
+    conceptPieces.forEach(piece => {
 
       piece.addEventListener('dragstart', e => {
-        e.dataTransfer.setData('text/plain', piece.dataset.correct);
-        e.dataTransfer.setData('elementId', piece.innerText);
+
+        e.dataTransfer.setData(
+          'conceptValue',
+          piece.dataset.value
+        );
+
+        e.dataTransfer.setData(
+          'conceptText',
+          piece.innerText
+        );
+
       });
 
     });
 
-    dropzones.forEach(zone => {
+    conceptZones.forEach(zone => {
 
       zone.addEventListener('dragover', e => {
+
         e.preventDefault();
         zone.classList.add('hover');
+
       });
 
       zone.addEventListener('dragleave', () => {
+
         zone.classList.remove('hover');
+
       });
 
       zone.addEventListener('drop', e => {
@@ -344,32 +382,127 @@ git push -u origin main
 
         zone.classList.remove('hover');
 
-        const correct = e.dataTransfer.getData('text/plain');
-        const text = e.dataTransfer.getData('elementId');
+        const value = e.dataTransfer.getData('conceptValue');
+        const text = e.dataTransfer.getData('conceptText');
 
-        zone.innerHTML = text;
-        zone.dataset.received = correct;
+        const description = zone.innerText;
 
-        checkPuzzle();
+        zone.innerHTML = `
+          <div>
+            <strong>${text}</strong>
+            <div class="concept-text">
+              ${description}
+            </div>
+          </div>
+        `;
+
+        zone.dataset.received = value;
+
+        checkConceptPuzzle();
 
       });
 
     });
 
-    function checkPuzzle(){
+    function checkConceptPuzzle(){
 
       let completed = true;
 
-      dropzones.forEach(zone => {
+      conceptZones.forEach(zone => {
 
-        if(zone.dataset.order !== zone.dataset.received){
+        if(zone.dataset.correct !== zone.dataset.received){
+
           completed = false;
+
         }
 
       });
 
       if(completed){
-        document.getElementById('success').style.display = 'block';
+
+        document.getElementById('conceptSuccess').style.display = 'block';
+
+      }
+
+    }
+
+    // =========================
+    // PUZZLE DOS COMANDOS
+    // =========================
+
+    const commandPieces = document.querySelectorAll('.command-piece');
+    const commandZones = document.querySelectorAll('.command-zone');
+
+    commandPieces.forEach(piece => {
+
+      piece.addEventListener('dragstart', e => {
+
+        e.dataTransfer.setData(
+          'commandValue',
+          piece.dataset.value
+        );
+
+        e.dataTransfer.setData(
+          'commandText',
+          piece.innerText
+        );
+
+      });
+
+    });
+
+    commandZones.forEach(zone => {
+
+      zone.addEventListener('dragover', e => {
+
+        e.preventDefault();
+        zone.classList.add('hover');
+
+      });
+
+      zone.addEventListener('dragleave', () => {
+
+        zone.classList.remove('hover');
+
+      });
+
+      zone.addEventListener('drop', e => {
+
+        e.preventDefault();
+
+        zone.classList.remove('hover');
+
+        const value = e.dataTransfer.getData('commandValue');
+        const text = e.dataTransfer.getData('commandText');
+
+        zone.innerHTML = `<strong>${text}</strong>`;
+
+        zone.dataset.received = value;
+
+        checkCommandPuzzle();
+
+      });
+
+    });
+
+    function checkCommandPuzzle(){
+
+      let completed = true;
+
+      commandZones.forEach(zone => {
+
+        if(zone.dataset.order !== zone.dataset.received){
+
+          completed = false;
+
+        }
+
+      });
+
+      if(completed){
+
+        document.getElementById('commandSuccess').style.display = 'block';
+
       }
 
     }
